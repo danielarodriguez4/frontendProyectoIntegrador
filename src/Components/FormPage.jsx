@@ -49,7 +49,7 @@ export default function FormPage({ user, onLogout }) {
               <input placeholder="name@example.com" name="email" value={form.email} onChange={handleChange} />
             </label>
             <button type="submit" className="btn primary">Enviar</button>
-            <button type="button" className="btn ghost" onClick={() => alert('Login con SSO)}>Iniciar sesión con Google</button>
+            <button type="button" className="btn ghost" onClick={() => alert('Login con SSO')}>Iniciar sesión con Google</button>
           </form>
         ) : (
           <div>
