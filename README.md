@@ -28,4 +28,3 @@ Files
 - `src/Components/Login.jsx` — login UI and validation
 - `src/Components/FormPage.jsx` — simple form after login
 - `src/Styles/index.css` — styles including brand green color
-# frontendProyectoIntegrador
