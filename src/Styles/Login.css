@@ -1,0 +1,80 @@
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.login-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+}
+
+.center-card.login-card {
+  width: 50%;
+  max-width: 900px;
+  min-width: 520px;
+  padding: 64px 72px;
+  background: var(--card-bg, #fff);
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(22, 30, 30, 0.06);
+}
+
+.login-title {
+  text-align: left;
+  margin: 0 0 18px 0;
+  font-size: 36px;
+  font-weight: 800;
+}
+
+.login-card .form label { font-weight: 600; color: var(--muted, #334); }
+.login-card .form input {
+  height: 60px;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 16px;
+}
+
+.login-card .btn.primary {
+  background: var(--brand-green, #59b9ad);
+  border-radius: 10px;
+  padding: 16px 22px;
+  font-size: 16px;
+  color: #fff;
+  border: none;
+}
+
+.login-card .btn.ghost {
+  margin-top: 12px;
+  background: rgba(89,185,173,0.08);
+  border-radius: 10px;
+  padding: 14px 20px;
+  font-size: 15px;
+  color: var(--brand-green);
+  border: 1px solid rgba(89,185,173,0.18);
+}
+
+.forgot-password { text-align: center; margin-top: 14px; }
+
+.login-footer { display:flex; justify-content: space-between; align-items: center; padding: 18px 48px; color: var(--brand-green); }
+.login-footer a { color: var(--brand-green); text-decoration: none; }
+
+/* Espaciado entre botones */
+.login-container .btn.ghost { margin-top: 12px; }
+
+@media (max-width: 900px) {
+  /* On medium screens, let the card take more width and remove the min-width constraint */
+  .center-card.login-card { width: 80%; max-width: 640px; padding: 40px 32px; min-width: unset; }
+  .login-title { font-size: 30px; }
+  .center-card.login-card .form input { height: 56px; }
+}
+
+@media (max-width: 640px) {
+  .login-card { max-width: 100%; padding: 28px 20px; }
+  .login-footer { padding: 12px 18px; }
+  .login-title { font-size: 22px; }
+  .login-card .form input { height: 48px; }
+}

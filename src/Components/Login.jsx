@@ -1,8 +1,8 @@
 import React, { useState } from 'react'
+import '../Styles/Login.css'
 
-//Credenciales base 
 const VALID_USER = {
-  username: 'admin',
+  username: 'admin@admin',
   password: 'password123'
 }
 
@@ -22,27 +22,58 @@ export default function Login({ onLogin }) {
   }
 
   return (
-    <div style={{ position: 'relative' }}>
-      <div className="small-nav">Formulario</div>
-      <div className="center-card">
-        <h1 className="page-title">¡Bienvenido!</h1>
-        <form onSubmit={handleSubmit} className="form">
-          <label>
-            Usuario
-            <input placeholder="Enter your username" value={username} onChange={(e) => setUsername(e.target.value)} />
-          </label>
-          <label>
-            Contraseña
-            <input placeholder="Enter your password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
-          </label>
-          {error && <div className="error">{error}</div>}
-          <button type="submit" className="btn primary">Login</button>
-          <button type="button" className="btn ghost">Login with UdeA credentials</button>
-        </form>
-        <div style={{ textAlign: 'center', marginTop: 8 }}>
-          <a href="#" style={{ color: '#6b8878', fontSize: 13 }}>¿Olvidaste tu contraseña?</a>
+    <div className="login-container">
+      <header>
+        <div className="small-nav">UdeA</div>
+      </header>
+
+      <main className="login-content">
+        <div className="center-card login-card">
+          <h2 className="login-title">Welcome!</h2>
+
+          <form onSubmit={handleSubmit} className="form" aria-label="Login form">
+            <label>
+              Email
+              <input
+                placeholder="Email"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                type="email"
+                required
+              />
+            </label>
+
+            <label>
+              Password
+              <input
+                type="password"
+                placeholder="Password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+            </label>
+
+            {error && <div className="error">{error}</div>}
+
+            <button type="submit" className="btn primary">Login</button>
+
+            <button type="button" className="btn ghost" aria-label="Login with UdeA credentials">
+              ⓖ Login with UdeA credentials
+            </button>
+
+            <div className="forgot-password">
+              <a href="#">Forgot password?</a>
+            </div>
+          </form>
         </div>
-      </div>
+      </main>
+
+      <footer className="login-footer">
+        <a href="#">Terms</a>
+        <span>©2025 UdeA</span>
+        <a href="#">Privacy</a>
+      </footer>
     </div>
   )
 }
